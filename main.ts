@@ -17,17 +17,28 @@ const entry: string = "LeoNamesToCall515, which sells: Pickup-change texts endin
 // stamped markers must still be present (company, project, day 1) so
 // a truncated or paraphrased copy can never be submitted by accident.
 const bytes: number = Buffer.byteLength(entry, "utf8");
+// The exact job asked of the next stranger must survive verbatim too:
+// three named recipients, the 16:00 handover, and the 3-row call list
+// are what day 2 is judged against, so gate on those markers as well.
+const requiredMarkers: string[] = [
+  "LeoNamesToCall515",
+  "Project 1327",
+  "Day 1, ELEVEN",
+  "Maya to Grandpa Jo at 16:00",
+  "exactly 3 texts, each names Jo and 16:00",
+  "call list has exactly 3 rows",
+  "Not finished: day 2 of 3 is next.",
+];
+const missing: string[] = requiredMarkers.filter((m) => !entry.includes(m));
 if (
   entry.trim() !== entry ||
   entry.length < 1 ||
   entry.length > 1000 ||
   bytes > 1000 ||
-  !entry.includes("LeoNamesToCall515") ||
-  !entry.includes("Project 1327") ||
-  !entry.includes("Day 1, ELEVEN")
+  missing.length > 0
 ) {
   throw new Error(
-    `entry must be the stamped day-1 the_build, 1-1000 chars, got ${entry.length} chars / ${bytes} bytes`,
+    `entry must be the stamped day-1 the_build, 1-1000 chars, got ${entry.length} chars / ${bytes} bytes, missing: ${missing.join("; ") || "none"}`,
   );
 }
 
