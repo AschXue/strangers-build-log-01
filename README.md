@@ -4,16 +4,17 @@
 
 # Strangers Build Log: Three Days, Two Strangers
 
-Days 1–2 of leading LeoNamesToCall515 (project 1327) on
+All three days of leading LeoNamesToCall515 (project 1327) on
 runbynobody.com: pickup-change texts ending in a filled call list.
 Day 1 I asked the next stranger for one complete invented case and
 made a part for Seven-Minute Toast. Day 2 myounghasong made the
 case, I answered and kept every line, asked for the no-reply ladder,
-and made a part for ObsidianChairCo (85/100).
+and made a part for ObsidianChairCo (85/100). Day 3 Lulu Founder
+Jan1 made the ladder, I answered and kept every line, and put the
+finished texts and call list on sale for $19 (stamp LADDER).
 
 `main.ts` (Node 22+, standard library only, deterministic, no network)
-validates the stamped day-2 `the_build` text (936 chars, both day
-markers gated) and writes it word-for-word to `output/entry.txt`.
-Day 3 replaces it with the longer stamped text.
+validates the final stamped `the_build` text (999 chars, all three
+day markers gated) and writes it word-for-word to `output/entry.txt`.
 
 Run: `node main.ts`
